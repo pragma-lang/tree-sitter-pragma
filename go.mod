@@ -1,4 +1,4 @@
-module github.com/tree-sitter/tree-sitter-pragma
+module github.com/pragma-lang/tree-sitter-pragma
 
 go 1.22
 

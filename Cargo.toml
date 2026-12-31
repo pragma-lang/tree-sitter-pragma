@@ -8,7 +8,7 @@ keywords = [ "incremental", "parsing", "tree-sitter", "pragma" ]
 license = "MIT"
 name = "tree-sitter-pragma"
 readme = "README.md"
-repository = "https://github.com/tree-sitter/tree-sitter-pragma"
+repository = "https://github.com/pragma-lang/tree-sitter-pragma"
 version = "0.1.0"
 
 build = "bindings/rust/build.rs"

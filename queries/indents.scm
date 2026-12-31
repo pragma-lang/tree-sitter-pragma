@@ -1,5 +1,4 @@
 ; Uses the capture names of nvim-treesitter.
-
 [
   (struct_body)
   (union_body)
@@ -11,15 +10,35 @@
 ] @indent.begin
 
 ; Groups, such as `struct ( ... )`
+(import_declaration
+  "(") @indent.begin
 
-(import_declaration "(") @indent.begin
-(struct_declaration "(") @indent.begin
-(union_declaration "(") @indent.begin
-(enum_declaration "(") @indent.begin
-(const_declaration "(") @indent.begin
-(type_declaration "(") @indent.begin
-(protocol_declaration "(") @indent.begin
+(struct_declaration
+  "(") @indent.begin
 
-[")" "]" "}"] @indent.branch @indent.end
+(union_declaration
+  "(") @indent.begin
 
-[(line_comment) (doc_comment) (package_doc)] @indent.ignore
+(enum_declaration
+  "(") @indent.begin
+
+(const_declaration
+  "(") @indent.begin
+
+(type_declaration
+  "(") @indent.begin
+
+(protocol_declaration
+  "(") @indent.begin
+
+[
+  ")"
+  "]"
+  "}"
+] @indent.branch @indent.end
+
+[
+  (line_comment)
+  (doc_comment)
+  (package_doc)
+] @indent.ignore
