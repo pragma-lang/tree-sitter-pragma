@@ -916,8 +916,47 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "annotation"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "annotation"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "descriptor"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "annotation"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "buildtime"
+                },
+                {
+                  "type": "STRING",
+                  "value": "descriptor"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -3314,6 +3353,14 @@
       {
         "type": "STRING",
         "value": "annotation"
+      },
+      {
+        "type": "STRING",
+        "value": "descriptor"
+      },
+      {
+        "type": "STRING",
+        "value": "buildtime"
       },
       {
         "type": "STRING",

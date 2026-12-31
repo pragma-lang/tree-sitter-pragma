@@ -65,3 +65,19 @@ annotation for Field { ref: reference<Constant> }
 //             ^ type.builtin
 //                          ^ keyword
 //                                    ^ type.builtin
+
+descriptor for Func { path: string }
+// <- keyword
+//         ^ keyword
+//             ^ type.builtin
+
+descriptor annotation for Func { summary: string }
+// <- keyword
+//         ^ keyword
+//                    ^ keyword
+
+buildtime descriptor for Struct { encode: string }
+// <- keyword
+//        ^ keyword
+//                   ^ keyword
+//                       ^ type.builtin

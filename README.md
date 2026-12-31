@@ -65,6 +65,7 @@ vim.api.nvim_create_autocmd('FileType', {
 ## Syntax tree
 
 - Every declaration holds one or more specs: `struct_declaration` contains a `struct_spec`, and a group such as `struct ( ... )` contains several.
+- `annotation_definition` covers all four kinds: `annotation`, `descriptor`, `descriptor annotation` and `buildtime descriptor`. The keywords are anonymous nodes, so `(annotation_definition "buildtime")` matches only the last kind.
 - `field`, `arm`, `variant` and `func` are the members. Their annotations are in the `annotations` field, as `annotation` nodes or one `annotation_block`.
 - `type_path` is a path used as a type, including built-in types such as `u64`. `path` is the argument of `@ref` or `@number`.
 - `_declaration`, `_type` and `_value` are supertypes, so a query can match any of their members at once.

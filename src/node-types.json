@@ -1592,12 +1592,20 @@
     "named": false
   },
   {
+    "type": "buildtime",
+    "named": false
+  },
+  {
     "type": "const",
     "named": false
   },
   {
     "type": "decimal",
     "named": true
+  },
+  {
+    "type": "descriptor",
+    "named": false
   },
   {
     "type": "doc_comment",

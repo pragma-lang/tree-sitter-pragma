@@ -13,6 +13,7 @@ vim.b.did_indent = 1
 local TOP_LEVEL = {
   import = true, meta = true, struct = true, union = true, enum = true,
   const = true, type = true, protocol = true, annotation = true,
+  descriptor = true, buildtime = true,
 }
 
 local function get_line(lnum)

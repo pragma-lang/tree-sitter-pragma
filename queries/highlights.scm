@@ -18,6 +18,8 @@
   "type"
   "protocol"
   "annotation"
+  "descriptor"
+  "buildtime"
   "for"
   "embed"
   "reserved"

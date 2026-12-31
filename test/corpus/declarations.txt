@@ -334,3 +334,39 @@ annotation for Field, EnumVariant {
         (reference_type
           (symbol_kind)
           (symbol_kind))))))
+
+================================================================================
+Descriptor definitions
+================================================================================
+
+/// Documented.
+descriptor for Func, Protocol { path: string }
+descriptor annotation for Func { summary: string }
+buildtime descriptor for Struct { embed codec.StructPlan }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (annotation_definition
+    (doc_comment)
+    (symbol_kind)
+    (symbol_kind)
+    (struct_body
+      (field
+        (identifier)
+        (type_path
+          (identifier)))))
+  (annotation_definition
+    (symbol_kind)
+    (struct_body
+      (field
+        (identifier)
+        (type_path
+          (identifier)))))
+  (annotation_definition
+    (symbol_kind)
+    (struct_body
+      (embed
+        (type_path
+          (identifier)
+          (identifier))))))

@@ -58,3 +58,14 @@ annotation for Field, EnumVariant {
    name: string = 1,
    owner: reference<Constant, Protocol>,
 }
+
+/// People write it, and it is exported as it is.
+descriptor annotation for Func {
+   summary: string,
+}
+
+/// A plugin writes it for other plugins, and it is never exported.
+buildtime descriptor for Struct {
+   encode: string,
+   decode: string,
+}

@@ -7,7 +7,8 @@
 
 const KEYWORDS = [
   'import', 'meta', 'struct', 'union', 'enum', 'const', 'type', 'protocol',
-  'annotation', 'for', 'embed', 'reserved', 'stream', 'list', 'map', 'reference',
+  'annotation', 'descriptor', 'buildtime', 'for', 'embed', 'reserved', 'stream',
+  'list', 'map', 'reference',
   'true', 'false', 'null',
 ];
 
@@ -145,9 +146,16 @@ export default grammar({
       optional(field('annotations', $.annotation_block)),
     ),
 
+    // People write an `annotation`, plugins write a `descriptor`, and a
+    // `descriptor annotation` is both. A `buildtime descriptor` is only for other
+    // plugins and is never exported, so it cannot be an annotation too.
     annotation_definition: $ => seq(
       repeat($.doc_comment),
-      'annotation',
+      choice(
+        'annotation',
+        seq('descriptor', optional('annotation')),
+        seq('buildtime', 'descriptor'),
+      ),
       'for',
       commaSep1(field('target', alias($.identifier, $.symbol_kind))),
       field('body', $.struct_body),
