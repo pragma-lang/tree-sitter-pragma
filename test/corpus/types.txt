@@ -1,0 +1,74 @@
+================================================================================
+Nested containers
+================================================================================
+
+struct A { a: ?map<geo.Region, ?list<list<u8>>>, b: reference }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (field
+          (identifier)
+          (nullable_type
+            (map_type
+              (type_path
+                (identifier)
+                (identifier))
+              (nullable_type
+                (list_type
+                  (list_type
+                    (type_path
+                      (identifier))))))))
+        (field
+          (identifier)
+          (reference_type))))))
+
+================================================================================
+Inline types
+================================================================================
+
+struct Order {
+   buyer: struct { name: string },
+   payment: union Payment { card: Card, cash },
+   status: list<enum { Open, Shipped }>,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (field
+          (identifier)
+          (struct_type
+            (struct_body
+              (field
+                (identifier)
+                (type_path
+                  (identifier))))))
+        (field
+          (identifier)
+          (union_type
+            (identifier)
+            (union_body
+              (arm
+                (identifier)
+                (type_path
+                  (identifier)))
+              (arm
+                (identifier)))))
+        (field
+          (identifier)
+          (list_type
+            (enum_type
+              (enum_body
+                (variant
+                  (identifier))
+                (variant
+                  (identifier))))))))))

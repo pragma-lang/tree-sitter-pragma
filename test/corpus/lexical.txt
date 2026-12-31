@@ -1,0 +1,165 @@
+================================================================================
+Package docs, docs and comments
+================================================================================
+
+//! First line.
+//! Second line.
+// A comment.
+
+/// Documented.
+// Mixed in.
+/// Still documented.
+struct A {
+   /// The field.
+   a: u8, // trailing
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_doc)
+  (package_doc)
+  (line_comment)
+  (struct_declaration
+    (doc_comment)
+    (line_comment)
+    (doc_comment)
+    (struct_spec
+      (identifier)
+      (struct_body
+        (field
+          (doc_comment)
+          (identifier)
+          (type_path
+            (identifier)))
+        (line_comment)))))
+
+================================================================================
+Quoted names
+================================================================================
+
+struct Event {
+   `type`: foo.`struct` #openapi.`enum` = 1,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (field
+          (quoted_identifier)
+          (type_path
+            (identifier)
+            (quoted_identifier))
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)
+              (quoted_identifier))
+            (integer)))))))
+
+================================================================================
+Strings and escapes
+================================================================================
+
+const A = "a \" \\ \n \u00e9"
+const B = 'it\'s "quoted"'
+const C = ""
+const D = "http://example.com // not a comment"
+const E = "  "
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (const_spec
+      (identifier)
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence))))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (string
+        (string_content)
+        (escape_sequence)
+        (string_content))))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (string)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (string
+        (string_content))))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (string
+        (string_content)))))
+
+================================================================================
+Numbers
+================================================================================
+
+const A = 42
+const B = -7
+const C = 1.5
+const D = -2.0e3
+const E = 1e6
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (const_spec
+      (identifier)
+      (integer)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (integer)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (decimal)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (decimal)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (decimal))))
+
+================================================================================
+Built-in type names are ordinary names
+================================================================================
+
+struct A { string: string, u64: u64 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (field
+          (identifier)
+          (type_path
+            (identifier)))
+        (field
+          (identifier)
+          (type_path
+            (identifier)))))))

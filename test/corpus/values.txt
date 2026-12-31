@@ -1,0 +1,69 @@
+================================================================================
+Containers
+================================================================================
+
+const A = {
+   "null": null,
+   "bools": [true, false],
+   "empty": [{}, []],
+   'nested': { "a": { "b": 1 } },
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (const_spec
+      (identifier)
+      (object
+        (pair
+          (string
+            (string_content))
+          (null))
+        (pair
+          (string
+            (string_content))
+          (array
+            (boolean)
+            (boolean)))
+        (pair
+          (string
+            (string_content))
+          (array
+            (object)
+            (array)))
+        (pair
+          (string
+            (string_content))
+          (object
+            (pair
+              (string
+                (string_content))
+              (object
+                (pair
+                  (string
+                    (string_content))
+                  (integer))))))))))
+
+================================================================================
+Operators
+================================================================================
+
+const A = [@ref(User), @number(Status.OK)]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (const_spec
+      (identifier)
+      (array
+        (operator_call
+          (identifier)
+          (path
+            (identifier)))
+        (operator_call
+          (identifier)
+          (path
+            (identifier)
+            (identifier)))))))

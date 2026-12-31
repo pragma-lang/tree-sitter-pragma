@@ -1,0 +1,60 @@
+//! User accounts.
+import # "std"
+import "std/json"
+import "std/openapi"
+
+#go.package = "accounts"
+
+/// Why a login failed.
+enum LoginError {
+   Unknown = 0,
+   BadPassword = 1 #json.name = "bad_password",
+}
+
+type Timestamp = u64 { json.format = "rfc3339" }
+
+struct User {
+   #go.name = "UserModel",
+   reserved 3,
+   reserved 10-19,
+   reserved "nickname",
+
+   /// Assigned by the server.
+   id: u64 = 1,
+   email: string = 2 {
+      .required,
+      json.name = "email_address",
+   }
+   created_at: Timestamp,
+   labels: ?map<string, list<string>>,
+}
+
+struct (
+   LoginRequest {
+      user: string = 1 #.required,
+      password: string = 2 #.required,
+   }
+   LoginResponse {
+      result: union {
+         token: string,
+         error: LoginError,
+      } = 1,
+   }
+)
+
+meta const LoginExample: LoginRequest = {
+   "user": "example@pancake.inc",
+   "password": "example",
+}
+
+protocol UserService {
+   p[internal]#docs.url = "https://wiki.example.com/users",
+
+   login(LoginRequest) -> LoginResponse #openapi.example.ref = @ref(LoginExample);
+   watch() -> stream User;
+}
+
+annotation for Field, EnumVariant {
+   name: string = 1,
+   owner: reference<Constant, Protocol>,
+}

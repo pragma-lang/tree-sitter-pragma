@@ -1,0 +1,244 @@
+================================================================================
+Package annotations between declarations
+================================================================================
+
+#go.package = "accounts"
+const A = 1
+#go.name = "x"
+struct B { }
+#go { a = 1 }
+p[internal]#{ .x }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (annotation
+    (annotation_marker)
+    (annotation_key
+      (identifier)
+      (identifier))
+    (string
+      (string_content)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (integer)))
+  (annotation
+    (annotation_marker)
+    (annotation_key
+      (identifier)
+      (identifier))
+    (string
+      (string_content)))
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body)))
+  (annotation
+    (annotation_marker)
+    (annotation_key
+      (identifier))
+    (annotation_block
+      (annotation_entry
+        (annotation_key
+          (identifier))
+        (integer))))
+  (annotation
+    (annotation_marker
+      (mode
+        (identifier)))
+    (annotation_block
+      (annotation_entry
+        (annotation_key
+          (identifier))))))
+
+================================================================================
+Inline, block and keyed forms
+================================================================================
+
+struct A {
+   #json { omit_empty = true }
+   a: string #.required #json.name = "id" #go { x = 1 },
+   b: string {
+      .required,
+      json { name = "b", deep { c } }
+      p#sdk.owner = "me",
+   }
+   c: u8 #{ .x },
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier))
+          (annotation_block
+            (annotation_entry
+              (annotation_key
+                (identifier))
+              (boolean))))
+        (field
+          (identifier)
+          (type_path
+            (identifier))
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)))
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)
+              (identifier))
+            (string
+              (string_content)))
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier))
+            (annotation_block
+              (annotation_entry
+                (annotation_key
+                  (identifier))
+                (integer)))))
+        (field
+          (identifier)
+          (type_path
+            (identifier))
+          (annotation_block
+            (annotation_entry
+              (annotation_key
+                (identifier)))
+            (annotation_entry
+              (annotation_key
+                (identifier))
+              (annotation_block
+                (annotation_entry
+                  (annotation_key
+                    (identifier))
+                  (string
+                    (string_content)))
+                (annotation_entry
+                  (annotation_key
+                    (identifier))
+                  (annotation_block
+                    (annotation_entry
+                      (annotation_key
+                        (identifier)))))))
+            (annotation
+              (annotation_marker)
+              (annotation_key
+                (identifier)
+                (identifier))
+              (string
+                (string_content)))))
+        (field
+          (identifier)
+          (type_path
+            (identifier))
+          (annotation
+            (annotation_marker)
+            (annotation_block
+              (annotation_entry
+                (annotation_key
+                  (identifier))))))))))
+
+================================================================================
+Markers
+================================================================================
+
+struct A {
+   p#a.x = 1,
+   x#a.x = 1,
+   px#a.x = 1,
+   p[internal, googleapis/beta]#a.x,
+   px[ops]#"kubernetes.io/app-name" = "accounts",
+   p: u8 = 1 p#a.x,
+   x: u8,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier)
+            (identifier))
+          (integer))
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier)
+            (identifier))
+          (integer))
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier)
+            (identifier))
+          (integer))
+        (annotation
+          (annotation_marker
+            (mode
+              (identifier))
+            (mode
+              (identifier)
+              (identifier)))
+          (annotation_key
+            (identifier)
+            (identifier)))
+        (annotation
+          (annotation_marker
+            (mode
+              (identifier)))
+          (annotation_key
+            (string
+              (string_content)))
+          (string
+            (string_content)))
+        (field
+          (identifier)
+          (type_path
+            (identifier))
+          (integer)
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)
+              (identifier))))
+        (field
+          (identifier)
+          (type_path
+            (identifier)))))))
+
+================================================================================
+A value in an annotation can be an object
+================================================================================
+
+#openapi.example.body = { "key": 1 }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (annotation
+    (annotation_marker)
+    (annotation_key
+      (identifier)
+      (identifier)
+      (identifier))
+    (object
+      (pair
+        (string
+          (string_content))
+        (integer)))))

@@ -1,0 +1,51 @@
+================================================================================
+Single imports
+================================================================================
+
+import "http"
+import httpv1 "http/v1"
+import # "std"
+import # s "std"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    (import_spec
+      (string
+        (string_content))))
+  (import_declaration
+    (import_spec
+      (identifier)
+      (string
+        (string_content))))
+  (import_declaration
+    (import_spec
+      (string
+        (string_content))))
+  (import_declaration
+    (import_spec
+      (identifier)
+      (string
+        (string_content)))))
+
+================================================================================
+Import group
+================================================================================
+
+import (
+   "google"
+   calv1 "google/calendar/v1"
+)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_declaration
+    (import_spec
+      (string
+        (string_content)))
+    (import_spec
+      (identifier)
+      (string
+        (string_content)))))

@@ -1,0 +1,336 @@
+================================================================================
+Struct with every kind of entry
+================================================================================
+
+struct User {
+   #go.name = "UserModel",
+   reserved 3,
+   reserved 10-19,
+   reserved "nickname",
+   id: u64 = 1,
+   email: ?string = 2 #.required,
+   embed audit.Fields,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (identifier)
+      (struct_body
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier)
+            (identifier))
+          (string
+            (string_content)))
+        (reserved_entry
+          (integer))
+        (reserved_entry
+          (range))
+        (reserved_entry
+          (string
+            (string_content)))
+        (field
+          (identifier)
+          (type_path
+            (identifier))
+          (integer))
+        (field
+          (identifier)
+          (nullable_type
+            (type_path
+              (identifier)))
+          (integer)
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier))))
+        (embed
+          (type_path
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Union
+================================================================================
+
+union Contact {
+   email: string = 1,
+   phone: Phone,
+   none = 3,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (union_declaration
+    (union_spec
+      (identifier)
+      (union_body
+        (arm
+          (identifier)
+          (type_path
+            (identifier))
+          (integer))
+        (arm
+          (identifier)
+          (type_path
+            (identifier)))
+        (arm
+          (identifier)
+          (integer))))))
+
+================================================================================
+Enum
+================================================================================
+
+enum Status { OK = 0, NotFound = 1 #json.name = "not_found", Gone }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (enum_declaration
+    (enum_spec
+      (identifier)
+      (enum_body
+        (variant
+          (identifier)
+          (integer))
+        (variant
+          (identifier)
+          (integer)
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)
+              (identifier))
+            (string
+              (string_content))))
+        (variant
+          (identifier))))))
+
+================================================================================
+Const
+================================================================================
+
+const A: u32 = 3
+const B = @ref(A) { go.name = "C" }
+meta const D: User = { "id": 1 } { .x }
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (const_declaration
+    (const_spec
+      (identifier)
+      (type_path
+        (identifier))
+      (integer)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (operator_call
+        (identifier)
+        (path
+          (identifier)))
+      (annotation_block
+        (annotation_entry
+          (annotation_key
+            (identifier)
+            (identifier))
+          (string
+            (string_content))))))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (type_path
+        (identifier))
+      (object
+        (pair
+          (string
+            (string_content))
+          (integer)))
+      (annotation_block
+        (annotation_entry
+          (annotation_key
+            (identifier)))))))
+
+================================================================================
+Type
+================================================================================
+
+type Timestamp = u64 { json.format = "rfc3339" }
+type Tree = list<Tree>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (type_declaration
+    (type_spec
+      (identifier)
+      (type_path
+        (identifier))
+      (annotation_block
+        (annotation_entry
+          (annotation_key
+            (identifier)
+            (identifier))
+          (string
+            (string_content))))))
+  (type_declaration
+    (type_spec
+      (identifier)
+      (list_type
+        (type_path
+          (identifier))))))
+
+================================================================================
+Protocol
+================================================================================
+
+protocol UserService {
+   #http.base = "/users",
+   reserved 9,
+   ping();
+   get(GetUserRequest) -> User = 1 #http.get = "/{id}";
+   watch(WatchRequest) -> stream User { .slow }
+   upload(stream Chunk) -> files.Result
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (protocol_declaration
+    (protocol_spec
+      (identifier)
+      (protocol_body
+        (annotation
+          (annotation_marker)
+          (annotation_key
+            (identifier)
+            (identifier))
+          (string
+            (string_content)))
+        (reserved_entry
+          (integer))
+        (func
+          (identifier))
+        (func
+          (identifier)
+          (payload
+            (type_path
+              (identifier)))
+          (payload
+            (type_path
+              (identifier)))
+          (integer)
+          (annotation
+            (annotation_marker)
+            (annotation_key
+              (identifier)
+              (identifier))
+            (string
+              (string_content))))
+        (func
+          (identifier)
+          (payload
+            (type_path
+              (identifier)))
+          (payload
+            (type_path
+              (identifier)))
+          (annotation_block
+            (annotation_entry
+              (annotation_key
+                (identifier)))))
+        (func
+          (identifier)
+          (payload
+            (type_path
+              (identifier)))
+          (payload
+            (type_path
+              (identifier)
+              (identifier))))))))
+
+================================================================================
+Groups
+================================================================================
+
+struct (
+   /// Documented.
+   A { a: u8 }
+   B { }
+)
+meta const ( C = 1 { .x } D: u8 = 2 )
+type ( E = u8 F = string )
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (struct_spec
+      (doc_comment)
+      (identifier)
+      (struct_body
+        (field
+          (identifier)
+          (type_path
+            (identifier)))))
+    (struct_spec
+      (identifier)
+      (struct_body)))
+  (const_declaration
+    (const_spec
+      (identifier)
+      (integer)
+      (annotation_block
+        (annotation_entry
+          (annotation_key
+            (identifier)))))
+    (const_spec
+      (identifier)
+      (type_path
+        (identifier))
+      (integer)))
+  (type_declaration
+    (type_spec
+      (identifier)
+      (type_path
+        (identifier)))
+    (type_spec
+      (identifier)
+      (type_path
+        (identifier)))))
+
+================================================================================
+Annotation definition
+================================================================================
+
+/// Documented.
+annotation for Field, EnumVariant {
+   name: string = 1,
+   ref: reference<Constant, Field>,
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (annotation_definition
+    (doc_comment)
+    (symbol_kind)
+    (symbol_kind)
+    (struct_body
+      (field
+        (identifier)
+        (type_path
+          (identifier))
+        (integer))
+      (field
+        (identifier)
+        (reference_type
+          (symbol_kind)
+          (symbol_kind))))))

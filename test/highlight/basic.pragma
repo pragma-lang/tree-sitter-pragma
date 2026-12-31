@@ -1,0 +1,67 @@
+import http "std/http"
+// <- keyword
+//     ^ module
+//          ^ string
+
+#go.name = "accounts"
+// <- attribute
+//  ^ attribute
+//       ^ operator
+//          ^ string
+
+/// A user.
+// <- comment.documentation
+struct User {
+// <- keyword
+//     ^ type
+   id: u64 = 1 #json.name = "ID",
+// ^ property
+//   ^ punctuation.delimiter
+//     ^ type.builtin
+//           ^ number
+//             ^ attribute
+   owner: ?auth.v1.Account,
+//        ^ operator
+//         ^ module
+//              ^ module
+//                 ^ type
+   tags: list<string>,
+//       ^ keyword
+//            ^ type.builtin
+   u64: Phone,
+// ^ property
+//      ^ type
+   reserved 3-5,
+// ^ keyword
+//          ^ number
+}
+
+enum Status { OK = 0 }
+//   ^ type
+//            ^ constant
+
+meta const Example: User = { "id": @ref(Other), "ok": null, "s": "\n" }
+// <- keyword
+//   ^ keyword
+//         ^ constant
+//                                 ^ function.builtin
+//                                  ^ function.builtin
+//                                      ^ variable
+//                                                    ^ constant.builtin
+//                                                                ^ string.escape
+
+protocol Users {
+   watch(Request) -> stream User p[internal]#a.b;
+// ^ function
+//       ^ type
+//                ^ operator
+//                   ^ keyword
+//                               ^ attribute
+//                                 ^ constant
+}
+
+annotation for Field { ref: reference<Constant> }
+// <- keyword
+//             ^ type.builtin
+//                          ^ keyword
+//                                    ^ type.builtin
